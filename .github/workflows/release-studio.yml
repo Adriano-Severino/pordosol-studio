@@ -20,6 +20,24 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Checkout Compilador
+        uses: actions/checkout@v4
+        with:
+          repository: Adriano-Severino/compilador-portugues
+          path: toolchain/compilador-portugues
+
+      - name: Checkout Ferramenta CLI
+        uses: actions/checkout@v4
+        with:
+          repository: Adriano-Severino/ferramentas-cli
+          path: toolchain/ferramentas-cli
+
+      - name: Checkout Biblioteca PadrÃ£o
+        uses: actions/checkout@v4
+        with:
+          repository: Adriano-Severino/sistema-padrao
+          path: toolchain/sistema-padrao
+
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
@@ -37,7 +55,8 @@ jobs:
       - name: Sincronizar SDK e Assets da IDE
         shell: powershell
         run: |
-          powershell -ExecutionPolicy Bypass -File .\scripts\build-ide.ps1 -SkipSdkBuild
+          $env:PORDOSOL_TOOLCHAIN_ROOT = Join-Path $env:GITHUB_WORKSPACE "toolchain"
+          powershell -ExecutionPolicy Bypass -File .\scripts\build-ide.ps1
 
       - name: Instalar Dependências NPM
         shell: powershell

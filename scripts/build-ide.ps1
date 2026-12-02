@@ -9,6 +9,11 @@ $ErrorActionPreference = "Stop"
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $ideRoot = Split-Path -Parent $scriptDir
 $workspaceRoot = Split-Path -Parent $ideRoot
+$toolchainRoot = if ([string]::IsNullOrWhiteSpace($env:PORDOSOL_TOOLCHAIN_ROOT)) {
+    $workspaceRoot
+} else {
+    $env:PORDOSOL_TOOLCHAIN_ROOT
+}
 
 Write-Host "==============================================" -ForegroundColor Cyan
 Write-Host " Por do Sol Studio - Build da IDE Oficial v$Version" -ForegroundColor Cyan
@@ -22,31 +27,63 @@ $stdlibDir = Join-Path $ideRoot "resources\stdlib"
 New-Item -ItemType Directory -Force -Path $binDir | Out-Null
 New-Item -ItemType Directory -Force -Path $stdlibDir | Out-Null
 
-$compiladorExe = Join-Path $workspaceRoot "compilador-portugues\target\release\compilador.exe"
-$interpretadorExe = Join-Path $workspaceRoot "compilador-portugues\target\release\interpretador.exe"
-$pordosolExe = Join-Path $workspaceRoot "ferramentas-cli\target\release\pordosol.exe"
-$stdlibPbl = Join-Path $workspaceRoot "ferramentas-cli\dist\sistema.pbl"
+$compiladorExe = Join-Path $toolchainRoot "compilador-portugues\target\release\compilador.exe"
+$interpretadorExe = Join-Path $toolchainRoot "compilador-portugues\target\release\interpretador.exe"
+$pordosolExe = Join-Path $toolchainRoot "ferramentas-cli\target\release\pordosol.exe"
+$stdlibProject = Join-Path $toolchainRoot "sistema-padrao"
+$stdlibCandidates = @(
+    (Join-Path $toolchainRoot "ferramentas-cli\dist\sistema.pbl"),
+    (Join-Path $stdlibProject "dist\sistema.pbl"),
+    (Join-Path $ideRoot "resources\bin\stdlib\dist\sistema.pbl")
+)
 
 if (-not (Test-Path -LiteralPath $compiladorExe) -and -not $SkipSdkBuild) {
     Write-Host "Compilando compilador e interpretador em release..." -ForegroundColor Gray
-    Push-Location (Join-Path $workspaceRoot "compilador-portugues")
+    Push-Location (Join-Path $toolchainRoot "compilador-portugues")
     & cargo build --release --bin compilador --bin interpretador
+    if ($LASTEXITCODE -ne 0) { throw "Falha ao compilar compilador e interpretador." }
     Pop-Location
 }
 
 if (-not (Test-Path -LiteralPath $pordosolExe) -and -not $SkipSdkBuild) {
     Write-Host "Compilando ferramenta CLI em release..." -ForegroundColor Gray
-    Push-Location (Join-Path $workspaceRoot "ferramentas-cli")
+    Push-Location (Join-Path $toolchainRoot "ferramentas-cli")
     & cargo build --release
+    if ($LASTEXITCODE -ne 0) { throw "Falha ao compilar a ferramenta CLI." }
     Pop-Location
 }
 
-Copy-Item $compiladorExe -Destination (Join-Path $binDir "compilador.exe") -Force
-Copy-Item $interpretadorExe -Destination (Join-Path $binDir "interpretador.exe") -Force
-Copy-Item $pordosolExe -Destination (Join-Path $binDir "pordosol.exe") -Force
+$toolchainFiles = @(
+    @{ Source = $compiladorExe; Destination = (Join-Path $binDir "compilador.exe") },
+    @{ Source = $interpretadorExe; Destination = (Join-Path $binDir "interpretador.exe") },
+    @{ Source = $pordosolExe; Destination = (Join-Path $binDir "pordosol.exe") }
+)
 
-if (Test-Path -LiteralPath $stdlibPbl) {
-    Copy-Item $stdlibPbl -Destination (Join-Path $stdlibDir "sistema.pbl") -Force
+foreach ($tool in $toolchainFiles) {
+    if (Test-Path -LiteralPath $tool.Source) {
+        Copy-Item -LiteralPath $tool.Source -Destination $tool.Destination -Force
+    } elseif (Test-Path -LiteralPath $tool.Destination) {
+        Write-Host "Mantendo binario ja integrado: $($tool.Destination)" -ForegroundColor Gray
+    } else {
+        throw "Binario obrigatorio nao encontrado: '$($tool.Source)' nem '$($tool.Destination)'"
+    }
+}
+
+$stdlibPbl = $stdlibCandidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+if (-not $stdlibPbl -and (Test-Path -LiteralPath $stdlibProject)) {
+    Write-Host "Compilando biblioteca padrao..." -ForegroundColor Gray
+    Push-Location $stdlibProject
+    & (Join-Path $binDir "compilador.exe") --compilar-biblioteca=.
+    $stdlibBuildExitCode = $LASTEXITCODE
+    Pop-Location
+    if ($stdlibBuildExitCode -ne 0) { throw "Falha ao compilar a biblioteca padrao." }
+    $stdlibPbl = $stdlibCandidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+}
+
+if ($stdlibPbl) {
+    Copy-Item -LiteralPath $stdlibPbl -Destination (Join-Path $stdlibDir "sistema.pbl") -Force
+} elseif (-not (Test-Path -LiteralPath (Join-Path $stdlibDir "sistema.pbl"))) {
+    throw "Biblioteca padrao nao encontrada. Procurei: $($stdlibCandidates -join ', ')"
 }
 
 Write-Host "OK: Binarios compilador, interpretador e pordosol integrados em resources/bin!" -ForegroundColor Green
