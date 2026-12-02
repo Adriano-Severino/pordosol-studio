@@ -366,3 +366,45 @@ body {
 	outline: 1px dashed var(--vscode-toolbar-hoverOutline);
 	outline-offset: -1px;
 }
+
+/* Por do Sol Studio Theme Visual Treatment */
+.monaco-workbench:is(.vscode-theme-defaults-themes-pordosol-dark-json, .adriano-xavier-theme-pordosol-themes-pordosol-dark-json) .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-item.checked .action-label {
+	background: linear-gradient(135deg, rgba(255, 140, 66, 0.2), rgba(247, 37, 133, 0.14));
+	border: 1px solid rgba(255, 140, 66, 0.55);
+	border-radius: 10px;
+	margin: 4px 6px;
+	width: calc(var(--activity-bar-width, 48px) - 12px);
+	height: calc(var(--activity-bar-action-height, 48px) - 8px);
+	box-shadow: 0 0 12px rgba(255, 126, 66, 0.2);
+}
+
+.monaco-workbench:is(.vscode-theme-defaults-themes-pordosol-dark-json, .adriano-xavier-theme-pordosol-themes-pordosol-dark-json) .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-item.checked .active-item-indicator:before {
+	border-left-color: #ff8c42;
+	box-shadow: 0 0 8px rgba(255, 140, 66, 0.75);
+}
+
+.monaco-workbench:is(.vscode-theme-defaults-themes-pordosol-dark-json, .adriano-xavier-theme-pordosol-themes-pordosol-dark-json) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active.tab-border-top:not(:focus) > .tab-border-top-container,
+.monaco-workbench:is(.vscode-theme-defaults-themes-pordosol-dark-json, .adriano-xavier-theme-pordosol-themes-pordosol-dark-json) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active.tab-border-top > .tab-border-top-container {
+	height: 2px;
+	background: linear-gradient(90deg, #ffd166 0%, #ff8c42 52%, #f72585 100%);
+	box-shadow: 0 1px 8px rgba(255, 140, 66, 0.45);
+}
+
+.monaco-workbench:is(.vscode-theme-defaults-themes-pordosol-dark-json, .adriano-xavier-theme-pordosol-themes-pordosol-dark-json) .part.titlebar > .titlebar-container > .titlebar-center > .window-title > .command-center .action-item.command-center-center {
+	border-radius: 8px;
+	transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.monaco-workbench:is(.vscode-theme-defaults-themes-pordosol-dark-json, .adriano-xavier-theme-pordosol-themes-pordosol-dark-json) .part.titlebar > .titlebar-container > .titlebar-center > .window-title > .command-center .action-item.command-center-center:hover {
+	box-shadow: 0 0 12px rgba(255, 126, 66, 0.18);
+}
+
+.monaco-workbench:is(.vscode-theme-defaults-themes-pordosol-dark-json, .adriano-xavier-theme-pordosol-themes-pordosol-dark-json) .part.panel.bottom .composite.title {
+	border-top: 1px solid transparent;
+	border-image: linear-gradient(90deg, rgba(255, 140, 66, 0.55) 0%, rgba(247, 37, 133, 0.45) 50%, rgba(99, 102, 241, 0.55) 100%) 1;
+}
+
+.monaco-workbench:is(.vscode-theme-defaults-themes-pordosol-dark-json, .adriano-xavier-theme-pordosol-themes-pordosol-dark-json) .part.editor > .content .gettingStartedContainer .gettingStartedSlideDetails .getting-started-step.expanded,
+.monaco-workbench:is(.vscode-theme-defaults-themes-pordosol-dark-json, .adriano-xavier-theme-pordosol-themes-pordosol-dark-json) .part.editor > .content .gettingStartedContainer .gettingStartedSlideCategories button.getting-started-category:hover {
+	box-shadow: 0 0 0 1px rgba(255, 140, 66, 0.35), 0 6px 18px rgba(4, 6, 15, 0.45);
+}

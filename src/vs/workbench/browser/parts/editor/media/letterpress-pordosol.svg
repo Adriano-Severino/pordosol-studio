@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" fill="none">
+	<defs>
+		<radialGradient id="sunsetAura" cx="50%" cy="46%" r="48%">
+			<stop offset="0%" stop-color="#ff8c42" stop-opacity="0.42"/>
+			<stop offset="42%" stop-color="#f72585" stop-opacity="0.22"/>
+			<stop offset="75%" stop-color="#4338ca" stop-opacity="0.10"/>
+			<stop offset="100%" stop-color="#0d111e" stop-opacity="0"/>
+		</radialGradient>
+
+		<linearGradient id="sunGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+			<stop offset="0%" stop-color="#ffd166"/>
+			<stop offset="45%" stop-color="#ff8c42"/>
+			<stop offset="82%" stop-color="#f72585"/>
+			<stop offset="100%" stop-color="#b5179e"/>
+		</linearGradient>
+
+		<linearGradient id="titleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+			<stop offset="0%" stop-color="#ffffff"/>
+			<stop offset="68%" stop-color="#ffe5d0"/>
+			<stop offset="100%" stop-color="#ffb076"/>
+		</linearGradient>
+
+		<linearGradient id="bracketOrangePink" x1="0%" y1="0%" x2="100%" y2="100%">
+			<stop offset="0%" stop-color="#ff9e58"/>
+			<stop offset="100%" stop-color="#f72585"/>
+		</linearGradient>
+
+		<linearGradient id="bracketPinkViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+			<stop offset="0%" stop-color="#f72585"/>
+			<stop offset="100%" stop-color="#7aa2f7"/>
+		</linearGradient>
+
+		<linearGradient id="horizonGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#4338ca" stop-opacity="0"/>
+			<stop offset="25%" stop-color="#f72585" stop-opacity="0.75"/>
+			<stop offset="50%" stop-color="#ff9e58" stop-opacity="0.95"/>
+			<stop offset="75%" stop-color="#f72585" stop-opacity="0.75"/>
+			<stop offset="100%" stop-color="#4338ca" stop-opacity="0"/>
+		</linearGradient>
+
+		<linearGradient id="gridLineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+			<stop offset="0%" stop-color="#f72585" stop-opacity="0.65"/>
+			<stop offset="55%" stop-color="#6366f1" stop-opacity="0.45"/>
+			<stop offset="100%" stop-color="#0d111e" stop-opacity="0"/>
+		</linearGradient>
+
+		<clipPath id="sunClip">
+			<circle cx="400" cy="196" r="108"/>
+		</clipPath>
+
+		<filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+			<feGaussianBlur stdDeviation="5" result="blur"/>
+			<feMerge>
+				<feMergeNode in="blur"/>
+				<feMergeNode in="SourceGraphic"/>
+			</feMerge>
+		</filter>
+
+		<filter id="textShadow" x="-20%" y="-20%" width="140%" height="140%">
+			<feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#060812" flood-opacity="0.9"/>
+		</filter>
+	</defs>
+
+	<!-- Ambient twilight aura -->
+	<ellipse cx="400" cy="200" rx="370" ry="195" fill="url(#sunsetAura)"/>
+
+	<!-- Subtle background code watermark -->
+	<g font-family="Consolas, 'Cascadia Code', monospace" font-size="11" opacity="0.22">
+		<text x="38" y="64" fill="#7aa2f7">função <tspan fill="#ffd166">criarApp</tspan><tspan fill="#9aa6c4">() {</tspan></text>
+		<text x="54" y="84" fill="#7aa2f7">var <tspan fill="#dbe4f3">app</tspan> <tspan fill="#ff7e42">=</tspan> <tspan fill="#ff9e58">iniciarStudio</tspan><tspan fill="#9aa6c4">();</tspan></text>
+		<text x="54" y="104" fill="#dbe4f3">app.<tspan fill="#ff9e58">imprima</tspan><tspan fill="#9aa6c4">(</tspan><tspan fill="#ffb86c">"por do sol"</tspan><tspan fill="#9aa6c4">);</tspan></text>
+		<text x="38" y="124" fill="#9aa6c4">}</text>
+
+		<text x="565" y="72" fill="#ff6b9d">exportar <tspan fill="#7aa2f7">classe</tspan> <tspan fill="#ffd166">Estudio</tspan> <tspan fill="#9aa6c4">{</tspan></text>
+		<text x="582" y="92" fill="#7aa2f7">texto <tspan fill="#7dcfff">tema</tspan> <tspan fill="#ff7e42">=</tspan> <tspan fill="#ffb86c">"Crepúsculo"</tspan><tspan fill="#9aa6c4">;</tspan></text>
+		<text x="582" y="112" fill="#5c6784">// Pronto para compilar</text>
+		<text x="565" y="132" fill="#9aa6c4">}</text>
+	</g>
+
+	<!-- Retro Synthwave Sun with horizon scanlines -->
+	<g clip-path="url(#sunClip)">
+		<circle cx="400" cy="196" r="108" fill="url(#sunGrad)"/>
+		<!-- Scanline cutouts -->
+		<rect x="280" y="210" width="240" height="4" fill="#0d111e" opacity="0.82"/>
+		<rect x="280" y="224" width="240" height="6" fill="#0d111e" opacity="0.88"/>
+		<rect x="280" y="240" width="240" height="8" fill="#0d111e" opacity="0.92"/>
+		<rect x="280" y="258" width="240" height="10" fill="#0d111e" opacity="0.96"/>
+		<rect x="280" y="278" width="240" height="14" fill="#0d111e"/>
+	</g>
+
+	<!-- Wireframe twilight mountains -->
+	<path d="M 32 308 L 118 240 L 188 286 L 265 256 L 315 308 Z" fill="#090c17" stroke="#4f6ef7" stroke-opacity="0.35" stroke-width="1"/>
+	<path d="M 118 240 L 146 308 M 118 240 L 82 308 M 265 256 L 238 308" stroke="#7aa2f7" stroke-opacity="0.22" stroke-width="0.9"/>
+
+	<path d="M 485 308 L 545 258 L 615 288 L 690 232 L 768 308 Z" fill="#090c17" stroke="#c77dff" stroke-opacity="0.35" stroke-width="1"/>
+	<path d="M 690 232 L 664 308 M 690 232 L 724 308 M 545 258 L 568 308" stroke="#f72585" stroke-opacity="0.22" stroke-width="0.9"/>
+
+	<!-- City skyline silhouette -->
+	<path d="M 160 308 L 160 284 L 176 284 L 176 268 L 194 268 L 194 290 L 210 290 L 210 258 L 228 258 L 228 282 L 246 282 L 246 248 L 262 248 L 262 276 L 278 276 L 278 262 L 296 262 L 296 288 L 314 288 L 314 252 L 330 252 L 330 278 L 348 278 L 348 242 L 364 242 L 364 270 L 382 270 L 382 234 L 398 234 L 398 266 L 416 266 L 416 240 L 434 240 L 434 274 L 452 274 L 452 254 L 470 254 L 470 282 L 488 282 L 488 248 L 506 248 L 506 276 L 524 276 L 524 260 L 542 260 L 542 288 L 564 288 L 564 268 L 584 268 L 584 292 L 615 292 L 615 308 Z" fill="#070a13"/>
+
+	<!-- Glowing horizon line -->
+	<rect x="40" y="307" width="720" height="2" fill="url(#horizonGlow)"/>
+
+	<!-- Perspective synthwave grid -->
+	<g stroke="url(#gridLineGrad)" stroke-width="1" opacity="0.72">
+		<!-- Perspective rays -->
+		<line x1="400" y1="308" x2="55" y2="418"/>
+		<line x1="400" y1="308" x2="145" y2="418"/>
+		<line x1="400" y1="308" x2="225" y2="418"/>
+		<line x1="400" y1="308" x2="295" y2="418"/>
+		<line x1="400" y1="308" x2="352" y2="418"/>
+		<line x1="400" y1="308" x2="400" y2="418"/>
+		<line x1="400" y1="308" x2="448" y2="418"/>
+		<line x1="400" y1="308" x2="505" y2="418"/>
+		<line x1="400" y1="308" x2="575" y2="418"/>
+		<line x1="400" y1="308" x2="655" y2="418"/>
+		<line x1="400" y1="308" x2="745" y2="418"/>
+	</g>
+	<g stroke="#7aa2f7" stroke-width="1">
+		<line x1="210" y1="318" x2="590" y2="318" stroke-opacity="0.38"/>
+		<line x1="172" y1="330" x2="628" y2="330" stroke-opacity="0.32"/>
+		<line x1="130" y1="346" x2="670" y2="346" stroke-opacity="0.26"/>
+		<line x1="88" y1="366" x2="712" y2="366" stroke-opacity="0.20"/>
+		<line x1="48" y1="392" x2="752" y2="392" stroke-opacity="0.12"/>
+	</g>
+
+	<!-- Floating glowing neon brackets -->
+	<g filter="url(#softGlow)" font-family="Consolas, 'Cascadia Code', monospace" font-weight="700">
+		<text x="108" y="255" font-size="30" fill="url(#bracketOrangePink)" opacity="0.88">{ }</text>
+		<text x="458" y="138" font-size="24" fill="url(#bracketOrangePink)" opacity="0.82">{ }</text>
+		<text x="530" y="142" font-size="28" fill="url(#bracketPinkViolet)" opacity="0.85">[ ]</text>
+		<text x="645" y="246" font-size="30" fill="url(#bracketPinkViolet)" opacity="0.86">[ ]</text>
+		<text x="135" y="346" font-size="22" fill="url(#bracketOrangePink)" opacity="0.72">[ ]</text>
+		<text x="632" y="378" font-size="30" fill="url(#bracketPinkViolet)" opacity="0.86">( )</text>
+	</g>
+
+	<!-- Brand typography -->
+	<g filter="url(#textShadow)" text-anchor="middle">
+		<text x="400" y="204" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="50" font-weight="800" letter-spacing="4" fill="url(#titleGrad)">POR DO SOL</text>
+		<text x="400" y="256" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="48" font-weight="800" letter-spacing="5" fill="url(#titleGrad)">STUDIO</text>
+		<text x="400" y="294" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" letter-spacing="0.4" fill="#dbe4f3" opacity="0.92">Welcome to your next great creation.</text>
+	</g>
+</svg>

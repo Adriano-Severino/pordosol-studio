@@ -150,6 +150,27 @@
 	background-image: url('./letterpress-hcDark.svg');
 }
 
+/* Por do Sol Studio official sunset synthwave watermark */
+.monaco-workbench:is(.vscode-theme-defaults-themes-pordosol-dark-json, .adriano-xavier-theme-pordosol-themes-pordosol-dark-json) .part.editor > .content .editor-group-container.empty {
+	background-image: radial-gradient(ellipse at 50% 42%, rgba(255, 126, 66, 0.08) 0%, rgba(247, 37, 133, 0.05) 36%, rgba(13, 17, 30, 0) 72%);
+}
+
+.monaco-workbench:is(.vscode-theme-defaults-themes-pordosol-dark-json, .adriano-xavier-theme-pordosol-themes-pordosol-dark-json) .part.editor > .content .editor-group-container > .editor-group-watermark-wrapper > .editor-group-watermark {
+	max-width: 680px;
+}
+
+.monaco-workbench:is(.vscode-theme-defaults-themes-pordosol-dark-json, .adriano-xavier-theme-pordosol-themes-pordosol-dark-json) .part.editor > .content:not(.empty) .editor-group-container.empty > .editor-group-watermark-wrapper > .editor-group-watermark,
+.monaco-workbench:is(.vscode-theme-defaults-themes-pordosol-dark-json, .adriano-xavier-theme-pordosol-themes-pordosol-dark-json) .part.editor > .content.auxiliary .editor-group-container.empty > .editor-group-watermark-wrapper > .editor-group-watermark {
+	max-width: 340px;
+}
+
+.monaco-workbench:is(.vscode-theme-defaults-themes-pordosol-dark-json, .adriano-xavier-theme-pordosol-themes-pordosol-dark-json) .part.editor > .content .editor-group-container .editor-group-watermark .letterpress {
+	background-image: url('./letterpress-pordosol.svg');
+	max-width: 660px;
+	aspect-ratio: 800 / 440;
+	filter: drop-shadow(0 12px 28px rgba(4, 6, 15, 0.55));
+}
+
 .monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark-wrapper .editor-group-watermark .shortcuts {
 	width: 100%;
 }

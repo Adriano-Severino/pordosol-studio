@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 82" fill="none">
+	<defs>
+		<linearGradient id="pdSun" x1="0%" y1="0%" x2="0%" y2="100%">
+			<stop offset="0%" stop-color="#ffd166"/>
+			<stop offset="60%" stop-color="#ff8c42"/>
+			<stop offset="100%" stop-color="#f72585"/>
+		</linearGradient>
+		<linearGradient id="pdBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#ff9e58"/>
+			<stop offset="55%" stop-color="#f72585"/>
+			<stop offset="100%" stop-color="#6366f1"/>
+		</linearGradient>
+	</defs>
+	<rect width="280" height="82" rx="4" fill="#0d111e"/>
+	<rect width="22" height="82" fill="#0b0e17"/>
+	<rect x="4" y="4" width="14" height="14" rx="3" fill="#ff7e42" fill-opacity="0.22" stroke="#ff8c42" stroke-opacity="0.7" stroke-width="0.8"/>
+	<rect x="5" y="22" width="12" height="12" rx="2" fill="#636e8d" opacity="0.4"/>
+	<rect x="5" y="38" width="12" height="12" rx="2" fill="#636e8d" opacity="0.4"/>
+	<rect x="22" y="0" width="258" height="18" fill="#0a0d17"/>
+	<line x1="22" y1="18" x2="280" y2="18" stroke="#1b2238"/>
+	<text x="30" y="12" font-family="monospace" font-size="7" fill="#f8fafc">principal.pr</text>
+	<line x1="28" y1="1.5" x2="78" y2="1.5" stroke="url(#pdBorder)" stroke-width="1.8"/>
+	<text x="86" y="12" font-family="monospace" font-size="7" fill="#6c7796">app.pr</text>
+	<circle cx="222" cy="52" r="22" fill="url(#pdSun)" opacity="0.32"/>
+	<text x="28" y="32" font-family="monospace" font-size="9"><tspan fill="#7aa2f7">função </tspan><tspan fill="#ffd166">Principal</tspan><tspan fill="#e4eaf6">() {</tspan></text>
+	<text x="39" y="45" font-family="monospace" font-size="9"><tspan fill="#5c6784">// Por do Sol Studio</tspan></text>
+	<text x="39" y="58" font-family="monospace" font-size="9"><tspan fill="#ff6b9d">imprima</tspan><tspan fill="#e4eaf6">(</tspan><tspan fill="#ffb86c">"Olá!"</tspan><tspan fill="#e4eaf6">);</tspan></text>
+	<text x="28" y="71" font-family="monospace" font-size="9" fill="#e4eaf6">}</text>
+	<rect x="0.5" y="0.5" width="279" height="81" rx="3.5" stroke="url(#pdBorder)" stroke-opacity="0.55"/>
+</svg>
