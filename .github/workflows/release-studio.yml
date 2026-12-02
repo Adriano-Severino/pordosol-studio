@@ -52,6 +52,41 @@ jobs:
       - name: Instalar Inno Setup
         run: choco install innosetup --no-progress -y
 
+      - name: Configurar bibliotecas do MSVC
+        shell: pwsh
+        run: |
+          $vswherePath = Join-Path ${env:ProgramFiles(x86)} "Microsoft Visual Studio\Installer\vswhere.exe"
+          $vsInstallPath = & $vswherePath -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if ($LASTEXITCODE -ne 0 -or -not $vsInstallPath) {
+            throw "Nao foi possivel localizar o toolchain C++ do Visual Studio."
+          }
+
+          $vcToolsPath = Join-Path $vsInstallPath "VC\Tools\MSVC"
+          $vcToolset = Get-ChildItem -LiteralPath $vcToolsPath -Directory | Sort-Object Name -Descending | Select-Object -First 1
+          if (-not $vcToolset) { throw "Nenhum toolset MSVC encontrado em '$vcToolsPath'." }
+
+          $msvcLibPath = Join-Path $vcToolset.FullName "lib\x64"
+          $delayImpLib = Join-Path $msvcLibPath "delayimp.lib"
+          if (-not (Test-Path -LiteralPath $delayImpLib)) { throw "delayimp.lib nao encontrado em '$msvcLibPath'." }
+
+          $windowsKitsLibPath = Join-Path ${env:ProgramFiles(x86)} "Windows Kits\10\Lib"
+          $windowsKit = Get-ChildItem -LiteralPath $windowsKitsLibPath -Directory |
+            Sort-Object Name -Descending |
+            Where-Object { (Test-Path (Join-Path $_.FullName "um\x64")) -and (Test-Path (Join-Path $_.FullName "ucrt\x64")) } |
+            Select-Object -First 1
+          if (-not $windowsKit) { throw "Nenhum Windows SDK com bibliotecas x64 encontrado em '$windowsKitsLibPath'." }
+
+          $libPaths = @(
+            $msvcLibPath,
+            (Join-Path $windowsKit.FullName "um\x64"),
+            (Join-Path $windowsKit.FullName "ucrt\x64")
+          )
+          $previousLibPaths = @($env:LIB -split ';' | Where-Object { $_ })
+          $env:LIB = (@($libPaths) + $previousLibPaths) -join ';'
+          "LIB=$env:LIB" >> $env:GITHUB_ENV
+          Write-Host "MSVC library path includes: $msvcLibPath"
+          Write-Host "Windows SDK library path includes: $($windowsKit.FullName)"
+
       - name: Sincronizar SDK e Assets da IDE
         shell: powershell
         run: |
