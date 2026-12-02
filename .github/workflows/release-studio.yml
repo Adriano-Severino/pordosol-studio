@@ -41,7 +41,7 @@ jobs:
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 24.19.0
+          node-version-file: .nvmrc
           cache: 'npm'
 
       - name: Configurar Rust Toolchain
