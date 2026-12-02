@@ -96,9 +96,32 @@ jobs:
       - name: Instalar Dependências NPM
         shell: powershell
         run: |
+          $vswherePath = Join-Path ${env:ProgramFiles(x86)} "Microsoft Visual Studio\Installer\vswhere.exe"
+          $vsInstallPath = & $vswherePath -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if ($LASTEXITCODE -ne 0 -or -not $vsInstallPath) {
+            throw "Nao foi possivel localizar o ambiente de desenvolvimento C++ do Visual Studio."
+          }
+
+          $vsDevCmd = Join-Path $vsInstallPath "Common7\Tools\VsDevCmd.bat"
+          if (-not (Test-Path -LiteralPath $vsDevCmd)) {
+            throw "VsDevCmd.bat nao encontrado em '$vsDevCmd'."
+          }
+
           $env:SpectreMitigation = "false"
           $env:CheckMSVCComponents = "false"
+          $npmInstallScript = Join-Path $env:RUNNER_TEMP "install-npm-with-msvc.cmd"
+          @"
+          @echo off
+          call "$vsDevCmd" -arch=amd64 -host_arch=amd64
+          if errorlevel 1 exit /b %errorlevel%
           npm install
+          exit /b %errorlevel%
+          "@ | Set-Content -LiteralPath $npmInstallScript -Encoding ascii
+
+          & $npmInstallScript
+          if ($LASTEXITCODE -ne 0) {
+            throw "Falha ao instalar dependencias NPM no ambiente de desenvolvimento do Visual Studio."
+          }
 
       - name: Compilar Fontes da IDE
         shell: powershell
