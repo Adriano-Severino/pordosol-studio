@@ -114,6 +114,12 @@ jobs:
           @echo off
           call "$vsDevCmd" -arch=amd64 -host_arch=amd64
           if errorlevel 1 exit /b %errorlevel%
+          if not defined VCToolsInstallDir exit /b 1
+          set "MSVC_LIB_PATH=%VCToolsInstallDir%lib\x64"
+          if not exist "%MSVC_LIB_PATH%\delayimp.lib" exit /b 1
+          set "LIB=%MSVC_LIB_PATH%;%LIB%"
+          set LINK=/LIBPATH:"%MSVC_LIB_PATH%" %LINK%
+          echo MSVC library path: %MSVC_LIB_PATH%
           npm install
           exit /b %errorlevel%
           "@ | Set-Content -LiteralPath $npmInstallScript -Encoding ascii
