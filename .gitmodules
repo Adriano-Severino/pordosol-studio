@@ -1,0 +1,3 @@
+[submodule "resources/bin/stdlib"]
+	path = resources/bin/stdlib
+	url = https://github.com/Adriano-Severino/sistema-padrao.git
